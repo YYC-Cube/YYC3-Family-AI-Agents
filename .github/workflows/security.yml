@@ -20,7 +20,7 @@ jobs:
       - name: 安装 pip-audit
         run: pip install pip-audit
       - name: 审计运行时与测试依赖
-        run: pip-audit -r requirements.txt -r requirements-dev.txt --progress-off
+        run: pip-audit -r requirements.txt -r requirements-dev.txt
 
   sbom:
     name: SBOM 生成（SPDX）
@@ -31,8 +31,4 @@ jobs:
         uses: anchore/sbom-action@v0
         with:
           format: spdx-json
-          artifact-name: yyc3-family-ai-agents-sbom.spdx.json
-      - name: 上传 SBOM 产物
-        uses: anchore/sbom-action/upload-sbom-artifact@v0
-        with:
           artifact-name: yyc3-family-ai-agents-sbom.spdx.json
